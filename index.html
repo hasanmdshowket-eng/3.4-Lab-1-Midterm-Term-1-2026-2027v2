@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Grade 9 Science Lab 1 — Egg-Drop Capsule Report Generator</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+  --crimson:#8f1433;
+  --crimson2:#bd224b;
+  --gold:#d7a94f;
+  --blue:#254b76;
+  --green:#2f6e4f;
+  --cream:#fff9ef;
+  --paper:#fffefb;
+  --ink:#201317;
+  --line:#e7d4ac;
+  --shadow:0 16px 36px rgba(32,19,23,.16);
+}
+
+*{
+  box-sizing:border-box;
+}
+
+body{
+  margin:0;
+  font-family:"Times New Roman", Times, serif;
+  color:var(--ink);
+  background:radial-gradient(circle at top left,#fff1d4 0,#fff9ef 40%,#f3eadb 100%);
+  line-height:1.45;
+}
+
+header{
+  padding:42px 5vw 34px;
+  color:white;
+  background:linear-gradient(135deg,#641024,#a71942 55%,#e4b451);
+  border-bottom:8px solid #f1d38c;
+}
+
+header h1{
+  font-size:clamp(2rem,4vw,3.7rem);
+  margin:.15em 0;
+  text-shadow:0 4px 14px rgba(0,0,0,.25);
+}
+
+header p{
+  font-size:1.2rem;
+  max-width:1100px;
+}
+
+.badge{
+  display:inline-block;
+  background:white;
+  color:var(--crimson);
+  padding:7px 12px;
+  border-radius:999px;
+  margin:4px 8px 4px 0;
+  font-weight:bold;
+  box-shadow:0 5px 15px rgba(0,0,0,.15);
+}
+
+main{
+  padding:28px 5vw 60px;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:22px;
+}
+
+.wide{
+  grid-column:1/-1;
+}
+
+.card{
+  background:rgba(255,254,251,.97);
+  border:1px solid var(--line);
+  border-radius:22px;
+  padding:22px;
+  box-shadow:var(--shadow);
+  margin-bottom:22px;
+  position:relative;
+}
+
+.card:after{
+  content:"";
+  position:absolute;
+  inset:10px;
+  border:1px dashed rgba(143,20,51,.15);
+  border-radius:16px;
+  pointer-events:none;
+}
+
+.ribbon{
+  display:inline-block;
+  background:linear-gradient(90deg,var(--crimson),var(--crimson2));
+  color:white;
+  padding:9px 15px;
+  border-radius:12px;
+  font-weight:bold;
+  margin-bottom:10px;
+}
+
+h2{
+  color:var(--crimson);
+  font-size:2rem;
+  margin:0 0 12px;
+  border-bottom:3px double #d8b16a;
+  padding-bottom:6px;
+}
+
+h3{
+  color:var(--blue);
+  margin-top:16px;
+}
+
+label{
+  display:block;
+  font-weight:bold;
+  margin-top:12px;
+}
+
+input, select, textarea{
+  width:100%;
+  padding:9px;
+  border:1px solid #d3ba8a;
+  border-radius:10px;
+  background:#fffdf7;
+  font-family:"Times New Roman", Times, serif;
+  font-size:1rem;
+}
+
+textarea{
+  min-height:76px;
+}
+
+button{
+  font-family:"Times New Roman", Times, serif;
+  border:none;
+  border-radius:999px;
+  background:linear-gradient(90deg,var(--crimson),#d85274);
+  color:white;
+  padding:10px 18px;
+  font-weight:bold;
+  cursor:pointer;
+  box-shadow:0 8px 16px rgba(143,20,51,.24);
+  margin:6px 6px 6px 0;
+}
+
+button.secondary{
+  background:linear-gradient(90deg,#254b76,#4b7ca8);
+}
+
+button.green{
+  background:linear-gradient(90deg,#2f6e4f,#5b986f);
+}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+  background:white;
+  margin:10px 0;
+}
+
+th{
+  background:#7b1730;
+  color:white;
+}
+
+th,td{
+  border:1px solid var(--line);
+  padding:9px;
+  vertical-align:top;
+}
+
+.small{
+  font-size:.95rem;
+}
+
+.warning{
+  background:#fff0f0;
+  border:1px solid #e0a0a0;
+  color:#7b1730;
+  border-radius:14px;
+  padding:12px;
+}
+
+.success{
+  background:#eef9ef;
+  border:1px solid #add5b4;
+  color:#245831;
+  border-radius:14px;
+  padding:12px;
+}
+
+.timeline{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:10px;
+}
+
+.step{
+  background:#fff;
+  border:1px solid #e8d3a8;
+  border-radius:16px;
+  padding:12px;
+  text-align:center;
+}
+
+.step b{
+  display:block;
+  color:var(--crimson);
+  font-size:1.15rem;
+}
+
+.controls{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+}
+
+.diagram{
+  min-height:330px;
+  background:linear-gradient(#eef7ff,#fff);
+  border:2px solid #9db6ca;
+  border-radius:20px;
+  position:relative;
+  overflow:hidden;
+  margin-top:12px;
+}
+
+.height-line{
+  position:absolute;
+  left:7%;
+  top:35px;
+  bottom:80px;
+  border-left:4px double #254b76;
+}
+
+.height-line span{
+  position:absolute;
+  top:45%;
+  left:10px;
+  background:white;
+  color:#254b76;
+  padding:4px 8px;
+  border:1px solid #9db6ca;
+  border-radius:8px;
+  font-weight:bold;
+}
+
+.drop-zone{
+  position:absolute;
+  left:8%;
+  right:8%;
+  bottom:35px;
+  height:42px;
+  background:repeating-linear-gradient(45deg,#3c3c3c,#3c3c3c 12px,#575757 12px,#575757 24px);
+  border-radius:8px;
+  color:white;
+  text-align:center;
+  padding-top:10px;
+}
+
+.capsule{
+  position:absolute;
+  left:50%;
+  top:58px;
+  transform:translateX(-50%);
+  width:86px;
+  height:110px;
+  border:5px solid var(--crimson);
+  border-radius:45% 45% 22% 22%;
+  background:rgba(255,255,255,.82);
+  box-shadow:0 12px 20px rgba(0,0,0,.18);
+  transition:top .9s ease-in;
+}
+
+.egg{
+  position:absolute;
+  left:50%;
+  top:28px;
+  transform:translateX(-50%);
+  width:38px;
+  height:50px;
+  background:radial-gradient(circle at 36% 25%,#fff,#f5deb3);
+  border:2px solid #b9955b;
+  border-radius:50% 50% 45% 45%;
+}
+
+.straw{
+  position:absolute;
+  background:#ddbd42;
+  height:6px;
+  border-radius:8px;
+}
+
+.s1{
+  width:115px;
+  transform:rotate(30deg);
+  left:-15px;
+  top:30px;
+}
+
+.s2{
+  width:115px;
+  transform:rotate(-30deg);
+  left:-15px;
+  top:72px;
+}
+
+.bag{
+  position:absolute;
+  width:80px;
+  height:60px;
+  background:rgba(98,160,221,.33);
+  border:2px solid #5b9ac8;
+  border-radius:45% 45% 10% 10%;
+  bottom:-20px;
+  left:2px;
+}
+
+.result{
+  margin-top:14px;
+  padding:14px;
+  border-radius:14px;
+  background:#f7fbff;
+  border:1px solid #bed2e5;
+  min-height:80px;
+}
+
+.tutor{
+  display:grid;
+  grid-template-columns:.8fr 1.2fr;
+  gap:18px;
+}
+
+.kb{
+  background:white;
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:12px;
+  max-height:360px;
+  overflow:auto;
+}
+
+.pill{
+  display:inline-block;
+  padding:5px 10px;
+  border-radius:999px;
+  background:#f4e3c1;
+  margin:3px;
+  font-weight:bold;
+}
+
+.answer{
+  min-height:180px;
+  background:white;
+  border-radius:14px;
+  border:1px solid var(--line);
+  padding:14px;
+  white-space:pre-wrap;
+}
+
+.toolbar{
+  position:sticky;
+  top:0;
+  z-index:3;
+  background:rgba(255,249,239,.94);
+  backdrop-filter:blur(8px);
+  padding:10px;
+  border:1px solid var(--line);
+  border-radius:18px;
+  margin-bottom:16px;
+}
+
+.report-preview{
+  background:#777;
+  padding:20px;
+  border-radius:18px;
+  overflow:auto;
+}
+
+.report-page{
+  width:210mm;
+  min-height:297mm;
+  margin:auto;
+  background:white;
+  color:#111;
+  padding:25mm;
+  box-shadow:0 10px 30px rgba(0,0,0,.35);
+  font-family:"Times New Roman", Times, serif;
+  font-size:11pt;
+  line-height:1.55;
+}
+
+.report-page h1{
+  color:#111;
+  text-shadow:none;
+  font-size:16pt;
+  text-align:center;
+  margin:0 0 10pt;
+}
+
+.report-page h2{
+  font-size:13pt;
+  color:#111;
+  border:none;
+  border-bottom:1px solid #333;
+  margin-top:15pt;
+  padding-bottom:2pt;
+}
+
+.report-page h3{
+  font-size:11.5pt;
+  color:#111;
+}
+
+.report-page .authors{
+  text-align:center;
+  font-size:10.5pt;
+}
+
+.report-page .abstract{
+  border-top:1px solid #333;
+  border-bottom:1px solid #333;
+  padding:8pt 0;
+  margin:12pt 0;
+}
+
+.report-page table{
+  font-size:10pt;
+}
+
+.report-page th{
+  background:#f2f2f2;
+  color:#111;
+  border:1px solid #444;
+}
+
+.report-page td{
+  border:1px solid #555;
+}
+
+.caption{
+  text-align:center;
+  font-size:10pt;
+  margin:4pt 0 10pt;
+}
+
+svg{
+  max-width:100%;
+  display:block;
+  margin:8pt auto;
+}
+
+@page{
+  size:A4;
+  margin:25mm;
+}
+
+@media(max-width:950px){
+  .grid,.tutor,.controls{
+    grid-template-columns:1fr;
+  }
+
+  .timeline{
+    grid-template-columns:1fr;
+  }
+
+  .report-page{
+    width:100%;
+    min-height:auto;
+    padding:15mm;
+  }
+}
+
+@media print{
+  header,.input-ui,.toolbar{
+    display:none!important;
+  }
+
+  body{
+    background:white;
+  }
+
+  .report-preview{
+    background:white;
+    padding:0;
+  }
+
+  .report-page{
+    box-shadow:none;
+    width:auto;
+    min-height:auto;
+    margin:0;
+    padding:0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <span class="badge">Grade 9 Science</span>
+  <span class="badge">Term 1 Midterm</span>
+  <span class="badge">Lab 1</span>
+  <h1>Egg-Drop Capsule Lab Report Generator</h1>
+  <p>
+    A standalone HTML classroom UI where students fill in experiment data, run a simple simulation,
+    ask an embedded AI Tutor, and generate a polished Times New Roman academic lab report.
+  </p>
+</header>
+
+<main>
+
+<section class="input-ui">
+
+<div class="card wide">
+  <span class="ribbon">Springer Nature–Inspired Classroom Format</span>
+  <h2>Academic Report Structure</h2>
+  <p>
+    This generator creates a polished manuscript-style school lab report with title, authors,
+    abstract, keywords, introduction, materials and methods, figures, results, discussion,
+    conclusion, declarations, and references.
+  </p>
+  <p class="warning">
+    <b>Note:</b> This is a classroom report format inspired by academic manuscript presentation.
+    It is not an official Springer Nature journal template.
+  </p>
+</div>
+
+<div class="card wide">
+  <span class="ribbon">Engineering Design Process</span>
+  <h2>Student Flow</h2>
+  <div class="timeline">
+    <div class="step"><b>Ask</b>Define the problem and constraints</div>
+    <div class="step"><b>Imagine</b>Brainstorm three designs</div>
+    <div class="step"><b>Plan</b>Sketch and predict performance</div>
+    <div class="step"><b>Create</b>Build under 15 g material limit</div>
+    <div class="step"><b>Improve</b>Use evidence to redesign</div>
+  </div>
+</div>
+
+<div class="grid">
+
+<div class="card">
+  <span class="ribbon">Simulation</span>
+  <h2>Egg-Drop Pre-Test Model</h2>
+  <p>Adjust the design variables and run a classroom-friendly prediction before the real drop.</p>
+
+  <div class="controls">
+    <label>Capsule mass, excluding egg, in grams
+      <input id="simMass" type="number" value="14" min="1" max="30">
+    </label>
+
+    <label>Cushioning quality
+      <select id="simCushion">
+        <option value="0.65">Thin / uneven</option>
+        <option value="1" selected>Moderate</option>
+        <option value="1.35">Thick and centered</option>
+      </select>
+    </label>
+
+    <label>Parachute area
+      <select id="simPara">
+        <option value="0">None</option>
+        <option value="0.5" selected>Small plastic-bag parachute</option>
+        <option value="0.9">Large stable parachute</option>
+      </select>
+    </label>
+
+    <label>Symmetry / balance
+      <select id="simSym">
+        <option value="0.65">Poor: tilts or spins</option>
+        <option value="1" selected>Acceptable</option>
+        <option value="1.25">Excellent: falls straight</option>
+      </select>
+    </label>
+  </div>
+
+  <p>
+    <button onclick="runDrop()">Run Drop Test</button>
+    <button class="secondary" onclick="resetDrop()">Reset</button>
+  </p>
+
+  <div class="diagram">
+    <div class="height-line"><span>2 m</span></div>
+    <div id="capsule" class="capsule">
+      <div class="egg"></div>
+      <div class="straw s1"></div>
+      <div class="straw s2"></div>
+      <div class="bag"></div>
+    </div>
+    <div class="drop-zone">TARP DROP ZONE</div>
+  </div>
+
+  <div id="simResult" class="result">
+    Run the simulation before the real test. The result will be copied into the report.
+  </div>
+</div>
+
+<div class="card">
+  <span class="ribbon">AI Tutor</span>
+  <h2>Offline Lab Knowledge Bank</h2>
+
+  <div class="tutor">
+    <div class="kb">
+      <h3>Topics</h3>
+      <span class="pill">materials</span>
+      <span class="pill">procedure</span>
+      <span class="pill">safety</span>
+      <span class="pill">momentum</span>
+      <span class="pill">force</span>
+      <span class="pill">cushioning</span>
+      <span class="pill">parachute</span>
+      <span class="pill">mass limit</span>
+      <span class="pill">symmetry</span>
+      <span class="pill">data table</span>
+      <span class="pill">Thai vocabulary</span>
+    </div>
+
+    <div>
+      <textarea id="tutorQuestion" placeholder="Ask: Why did our egg crack? How do we improve cushioning? / ถามเป็นภาษาไทยได้"></textarea>
+      <p>
+        <button onclick="askTutor('What materials do we need?')">Materials</button>
+        <button onclick="askTutor('Explain the procedure')">Steps</button>
+        <button onclick="askTutor('How do we reduce impact force?')">Physics</button>
+        <button onclick="askTutor()">Ask Tutor</button>
+      </p>
+      <div id="tutorAnswer" class="answer">
+        Ask me about materials, steps, safety, measurements, physics, data analysis, or redesign.
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<div class="card wide">
+  <span class="ribbon">Student Data Entry</span>
+  <h2>Fill in the Experiment Data</h2>
+
+  <h3>1. Team Details</h3>
+
+  <div class="grid">
+    <label>Team name
+      <input id="team" value="Team Newton">
+    </label>
+
+    <label>Class / Section
+      <input id="classsec" value="Grade 9 Thai Bilingual Programme">
+    </label>
+
+    <label>Teacher
+      <input id="teacher" value="Science Teacher">
+    </label>
+
+    <label>Date
+      <input id="date" type="date">
+    </label>
+  </div>
+
+  <label>Team members
+    <textarea id="members">Student 1; Student 2; Student 3; Student 4</textarea>
+  </label>
+
+  <h3>2. Research Components</h3>
+
+  <label>Report title
+    <input id="title" value="Engineering Design of a Low-Cost Egg-Drop Capsule for Reducing Impact Force">
+  </label>
+
+  <label>Research question
+    <textarea id="rq">How can a low-cost capsule reduce the impact force on a raw egg during a 2 m drop?</textarea>
+  </label>
+
+  <label>Hypothesis
+    <textarea id="hyp">If the capsule increases stopping time using cushioning and reduces falling speed using a parachute, then the egg will be less likely to crack after the 2 m drop.</textarea>
+  </label>
+
+  <label>Design description
+    <textarea id="design">Our design used a straw frame, paper cushioning, a suspended egg cradle, and a small plastic-bag parachute.</textarea>
+  </label>
+
+  <h3>3. Experimental Results</h3>
+
+  <table>
+    <tr>
+      <th>Variable</th>
+      <th>Test 1</th>
+      <th>Test 2 / Improved Design</th>
+    </tr>
+
+    <tr>
+      <td>Capsule mass excluding egg</td>
+      <td><input id="m1" value="14"> g</td>
+      <td><input id="m2" value="15"> g</td>
+    </tr>
+
+    <tr>
+      <td>Parachute used?</td>
+      <td>
+        <select id="p1">
+          <option>Yes</option>
+          <option>No</option>
+        </select>
+      </td>
+      <td>
+        <select id="p2">
+          <option>Yes</option>
+          <option>No</option>
+        </select>
+      </td>
+    </tr>
+
+    <tr>
+      <td>Cushioning type</td>
+      <td><input id="c1" value="folded paper cradle"></td>
+      <td><input id="c2" value="thicker centered paper cradle"></td>
+    </tr>
+
+    <tr>
+      <td>Landing orientation</td>
+      <td>
+        <select id="o1">
+          <option>Base-first</option>
+          <option selected>Side-first</option>
+          <option>Top-first</option>
+          <option>Spinning</option>
+        </select>
+      </td>
+      <td>
+        <select id="o2">
+          <option selected>Base-first</option>
+          <option>Side-first</option>
+          <option>Top-first</option>
+          <option>Spinning</option>
+        </select>
+      </td>
+    </tr>
+
+    <tr>
+      <td>Egg result</td>
+      <td>
+        <select id="e1">
+          <option>Survived</option>
+          <option selected>Cracked</option>
+          <option>Broken</option>
+        </select>
+      </td>
+      <td>
+        <select id="e2">
+          <option selected>Survived</option>
+          <option>Cracked</option>
+          <option>Broken</option>
+        </select>
+      </td>
+    </tr>
+  </table>
+
+  <label>Observation notes
+    <textarea id="obs">Test 1 landed slightly sideways and the egg showed a small crack. In Test 2, the team improved symmetry and cushioning, and the capsule landed base-first.</textarea>
+  </label>
+
+  <label>Improvement made after Test 1
+    <textarea id="imp">We shortened and equalized the string lines, reduced excess tape, and centered the egg inside a softer paper cradle.</textarea>
+  </label>
+
+  <label>Discussion / scientific explanation
+    <textarea id="disc">The improved design likely worked because the parachute reduced speed, the cushion increased stopping time, and the balanced frame prevented a side-first impact. This reduced the peak force on the egg.</textarea>
+  </label>
+
+  <label>References
+    <textarea id="refs">Grade 9 Science Lab Activity Master Plan, Term 1 Midterm Lab 1.
+Engineering Design Process classroom notes.</textarea>
+  </label>
+
+  <p>
+    <button class="green" onclick="generateReport()">Generate Polished Report</button>
+    <button class="secondary" onclick="loadExample()">Load Example Data</button>
+    <button class="secondary" onclick="downloadCSV()">Download CSV Data</button>
+  </p>
+</div>
+
+</section>
+
+<section>
+  <div class="toolbar">
+    <button class="green" onclick="generateReport()">Refresh Report</button>
+    <button onclick="downloadReport()">Download Report HTML</button>
+    <button class="secondary" onclick="window.print()">Print / Save as PDF</button>
+  </div>
+
+  <div class="report-preview">
+    <article id="report" class="report-page">
+      <h1>Generate the report after entering student data.</h1>
+      <p>Click <b>Generate Polished Report</b>. The formatted report will appear here.</p>
+    </article>
+  </div>
+</section>
+
+</main>
+
+<script>
+document.getElementById("date").value = new Date().toISOString().slice(0,10);
+
+let latestSim = "Simulation not yet run.";
+
+function raw(id){
+  return document.getElementById(id).value || "";
+}
+
+function esc(text){
+  return String(text || "").replace(/[&<>"']/g,function(m){
+    return {
+      "&":"&amp;",
+      "<":"&lt;",
+      ">":"&gt;",
+      "\"":"&quot;",
+      "'":"&#039;"
+    }[m];
+  });
+}
+
+function val(id){
+  return esc(raw(id));
+}
+
+function runDrop(){
+  const m = Number(raw("simMass"));
+  const c = Number(raw("simCushion"));
+  const p = Number(raw("simPara"));
+  const s = Number(raw("simSym"));
+
+  const cap = document.getElementById("capsule");
+  cap.style.top = "205px";
+
+  let score = (c * 35) + (p * 22) + (s * 28) - Math.max(0,m - 15) * 4 + (m <= 15 ? 10 : 0);
+  score = Math.max(0,Math.min(100,Math.round(score)));
+
+  let verdict = score >= 72 ? "Egg survives — strong prototype" : "Egg at risk — redesign needed";
+  let advice = score >= 72
+    ? "The design combines cushioning, speed reduction, and balance effectively."
+    : "Improve one variable: cushioning, symmetry, parachute area, or material efficiency.";
+
+  latestSim = verdict + ". Design score: " + score + "/100. " + advice;
+
+  setTimeout(function(){
+    document.getElementById("simResult").innerHTML =
+      "<b>" + esc(verdict) + "</b><br>Design score: " + score + "/100.<br>" + esc(advice);
+  },850);
+}
+
+function resetDrop(){
+  document.getElementById("capsule").style.top = "58px";
+  latestSim = "Simulation reset; no final simulation result recorded.";
+  document.getElementById("simResult").textContent =
+    "Run the simulation before the real test. The result will be copied into the report.";
+}
+
+const KB = {
+  materials:
+    "Materials per team: 1 raw egg, 10 drinking straws, 4 A4 paper sheets, 2 plastic bags, 1 m masking tape, 30 cm string, scissors, ruler, and marker. Teacher supplies a tarp or large plastic sheet. Thai: ไข่ดิบ หลอด กระดาษ ถุงพลาสติก เทป เชือก กรรไกร ไม้บรรทัด และปากกาเมจิก.",
+  procedure:
+    "Procedure: 1) Brainstorm 3 designs. 2) Sketch the best design. 3) Build under the 15 g material limit. 4) Drop from exactly 2 m. 5) Inspect the egg. 6) Redesign one feature. 7) Retest.",
+  safety:
+    "Safety: Use a marked drop zone, keep observers behind a line, never throw the capsule, clean broken egg immediately, and wash hands after handling raw egg.",
+  physics:
+    "Physics: Momentum is p = m × v. During impact, the egg must stop. If it stops in a very short time, the force is large. Cushioning increases stopping time. A parachute reduces falling speed. Symmetry prevents side-first impacts.",
+  improve:
+    "Improvement strategy: Change one variable at a time. If the egg cracked, add a softer cradle. If it landed sideways, balance the frame. If it fell too fast, enlarge the parachute. If it exceeded 15 g, reduce tape and use folded paper shapes.",
+  measurement:
+    "Measurement tips: Mark exactly 2 m from the landing surface. Measure string lengths equally. Weigh capsule materials without the egg. Record landing orientation as base-first, side-first, top-first, or spinning.",
+  data:
+    "Suggested data columns: Team, design version, capsule mass, parachute used, cushion type, landing orientation, egg result, evidence, and improvement idea.",
+  vocab:
+    "Vocabulary: Prototype = ต้นแบบ; Iteration = การปรับปรุงซ้ำ; Force = แรง; Cushion = กันกระแทก; Momentum = โมเมนตัม; Constraint = ข้อจำกัด; Trade-off = การแลกเปลี่ยนข้อดีข้อเสีย."
+};
+
+function askTutor(q){
+  if(q){
+    document.getElementById("tutorQuestion").value = q;
+  }
+
+  const text = raw("tutorQuestion").toLowerCase();
+  let hits = [];
+
+  if(text.includes("material") || text.includes("need") || text.includes("วัสดุ")){
+    hits.push(KB.materials);
+  }
+
+  if(text.includes("step") || text.includes("procedure") || text.includes("ทำ")){
+    hits.push(KB.procedure);
+  }
+
+  if(text.includes("safe") || text.includes("safety") || text.includes("ปลอดภัย")){
+    hits.push(KB.safety);
+  }
+
+  if(text.includes("force") || text.includes("momentum") || text.includes("แรง")){
+    hits.push(KB.physics);
+  }
+
+  if(text.includes("crack") || text.includes("break") || text.includes("แตก") || text.includes("improve")){
+    hits.push(KB.improve);
+  }
+
+  if(text.includes("measure") || text.includes("height") || text.includes("2 m") || text.includes("15")){
+    hits.push(KB.measurement);
+  }
+
+  if(text.includes("data") || text.includes("table")){
+    hits.push(KB.data);
+  }
+
+  if(text.includes("thai") || text.includes("vocab") || text.includes("ภาษา")){
+    hits.push(KB.vocab);
+  }
+
+  if(hits.length === 0){
+    hits.push(
+      "I can help with this Lab 1 activity. Try asking about materials, procedure, safety, momentum, force, cushioning, parachutes, mass limit, data tables, redesign, or Thai vocabulary.\n\nQuick principle: protect the egg by reducing falling speed, increasing stopping time, spreading force, and keeping the capsule balanced."
+    );
+  }
+
+  document.getElementById("tutorAnswer").textContent = [...new Set(hits)].join("\n\n");
+}
+
+function setupFigure(){
+  return `
+<svg width="520" height="245" viewBox="0 0 520 245" xmlns="http://www.w3.org/2000/svg">
+<rect x="1" y="1" width="518" height="243" fill="#eef7ff" stroke="#333"/>
+<line x1="65" y1="30" x2="65" y2="197" stroke="#254b76" stroke-width="3" stroke-dasharray="6 4"/>
+<text x="78" y="118" font-family="Times New Roman" font-size="16">2 m drop height</text>
+<rect x="50" y="202" width="420" height="24" fill="#555"/>
+<text x="198" y="220" fill="white" font-family="Times New Roman" font-size="13">tarp landing zone</text>
+<path d="M260 42 C230 62 230 105 260 122 C290 105 290 62 260 42" fill="#fff" stroke="#8f1433" stroke-width="4"/>
+<ellipse cx="260" cy="82" rx="18" ry="25" fill="#f6dfb4" stroke="#9a7b42"/>
+<line x1="215" y1="68" x2="305" y2="105" stroke="#d7a94f" stroke-width="6"/>
+<line x1="305" y1="68" x2="215" y2="105" stroke="#d7a94f" stroke-width="6"/>
+<path d="M215 40 Q260 15 305 40" fill="none" stroke="#5b9ac8" stroke-width="3"/>
+<line x1="215" y1="40" x2="238" y2="58" stroke="#5b9ac8"/>
+<line x1="305" y1="40" x2="282" y2="58" stroke="#5b9ac8"/>
+<text x="320" y="85" font-family="Times New Roman" font-size="14">capsule + parachute</text>
+</svg>`;
+}
+
+function designFigure(){
+  return `
+<svg width="520" height="230" viewBox="0 0 520 230" xmlns="http://www.w3.org/2000/svg">
+<rect x="1" y="1" width="518" height="228" fill="#fffefb" stroke="#333"/>
+<circle cx="260" cy="112" r="46" fill="#fff" stroke="#8f1433" stroke-width="4"/>
+<ellipse cx="260" cy="112" rx="19" ry="28" fill="#f6dfb4" stroke="#9a7b42"/>
+<rect x="208" y="65" width="104" height="94" fill="none" stroke="#d7a94f" stroke-width="6"/>
+<line x1="208" y1="65" x2="312" y2="159" stroke="#d7a94f" stroke-width="5"/>
+<line x1="312" y1="65" x2="208" y2="159" stroke="#d7a94f" stroke-width="5"/>
+<path d="M130 44 L390 44 L340 20 L180 20 Z" fill="#dff0ff" stroke="#254b76"/>
+<line x1="180" y1="44" x2="226" y2="70" stroke="#254b76"/>
+<line x1="340" y1="44" x2="294" y2="70" stroke="#254b76"/>
+<text x="28" y="38" font-family="Times New Roman" font-size="14">plastic-bag parachute</text>
+<text x="350" y="90" font-family="Times New Roman" font-size="14">straw frame</text>
+<text x="350" y="125" font-family="Times New Roman" font-size="14">paper cradle</text>
+<text x="350" y="160" font-family="Times New Roman" font-size="14">centered raw egg</text>
+</svg>`;
+}
+
+function generateReport(){
+  const success = raw("e2") === "Survived"
+    ? "The improved prototype protected the egg during the second trial."
+    : "The improved prototype still requires further redesign.";
+
+  document.getElementById("report").innerHTML = `
+<h1>${val("title")}</h1>
+
+<div class="authors">
+<b>${val("team")}</b><br>
+${val("members")}<br>
+${val("classsec")}; Teacher: ${val("teacher")}; Date: ${val("date")}
+</div>
+
+<div class="abstract">
+<b>Abstract.</b>
+This laboratory investigation examined how a low-cost engineering capsule could reduce damage to a raw egg during a 2 m drop.
+The team designed, tested, and improved a capsule using household materials under a 15 g material limit.
+The first test result was <b>${val("e1")}</b>, and the second test result was <b>${val("e2")}</b>.
+The main improvement was: ${val("imp")}
+<br><b>Keywords:</b> engineering design; egg drop; impact force; momentum; cushioning; iteration.
+</div>
+
+<h2>1 Introduction</h2>
+<p>
+Engineering design requires students to define a problem, imagine possible solutions, plan a prototype,
+create a working model, and improve the design using evidence. In this activity, the problem was to protect
+a raw egg from a 2 m drop while using only low-cost classroom materials.
+</p>
+<p><b>Research question.</b> ${val("rq")}</p>
+<p><b>Hypothesis.</b> ${val("hyp")}</p>
+
+<h2>2 Materials and Methods</h2>
+
+<h3>2.1 Materials</h3>
+<p>
+Each team used one raw egg, ten drinking straws, four A4 paper sheets, two plastic bags,
+1 m masking tape, 30 cm string, scissors, ruler, and marker. The teacher prepared a tarp
+or large plastic sheet for the drop zone.
+</p>
+
+<h3>2.2 Design Description</h3>
+<p>${val("design")}</p>
+
+${setupFigure()}
+<div class="caption"><b>Fig. 1.</b> Controlled 2 m drop-test setup with marked height and tarp landing zone.</div>
+
+${designFigure()}
+<div class="caption"><b>Fig. 2.</b> Schematic representation of an egg-drop capsule showing parachute, straw frame, paper cradle, and centered egg.</div>
+
+<h3>2.3 Procedure</h3>
+<p>
+The team brainstormed three possible designs, selected the most promising design, built a prototype
+under the 15 g material limit, dropped it from 2 m, inspected the egg, and then improved one design
+feature before retesting.
+</p>
+
+<h2>3 Results</h2>
+
+<table>
+<caption><b>Table 1.</b> Experimental observations from the egg-drop capsule trials.</caption>
+<tr>
+  <th>Variable</th>
+  <th>Test 1</th>
+  <th>Test 2 / Improved Design</th>
+</tr>
+<tr>
+  <td>Capsule mass excluding egg</td>
+  <td>${val("m1")} g</td>
+  <td>${val("m2")} g</td>
+</tr>
+<tr>
+  <td>Parachute used?</td>
+  <td>${val("p1")}</td>
+  <td>${val("p2")}</td>
+</tr>
+<tr>
+  <td>Cushioning type</td>
+  <td>${val("c1")}</td>
+  <td>${val("c2")}</td>
+</tr>
+<tr>
+  <td>Landing orientation</td>
+  <td>${val("o1")}</td>
+  <td>${val("o2")}</td>
+</tr>
+<tr>
+  <td>Egg result</td>
+  <td>${val("e1")}</td>
+  <td>${val("e2")}</td>
+</tr>
+</table>
+
+<p><b>Observation notes.</b> ${val("obs")}</p>
+<p><b>Simulation record.</b> ${esc(latestSim)}</p>
+
+<h2>4 Discussion</h2>
+<p>${val("disc")}</p>
+<p>
+The evidence suggests that the most important design factors were cushioning, landing orientation,
+and control of falling speed. Cushioning increases stopping time, which can reduce peak impact force.
+A parachute can reduce falling speed before impact. Symmetry helps the capsule avoid side-first impacts
+that concentrate force on one part of the egg.
+</p>
+
+<h2>5 Conclusion</h2>
+<p>
+${esc(success)} The experiment demonstrates that successful engineering solutions are improved through
+evidence-based iteration rather than random trial and error.
+</p>
+
+<h2>Declarations</h2>
+<p><b>Safety statement:</b> The drop was conducted over a controlled tarp landing zone. Students washed hands after handling raw egg.</p>
+<p><b>Competing interests:</b> None.</p>
+<p><b>Funding:</b> No external funding.</p>
+<p><b>Data availability:</b> All classroom data are reported in Table 1.</p>
+
+<h2>References</h2>
+<p>${val("refs").replace(/\n/g,"<br>")}</p>
+`;
+}
+
+function downloadReport(){
+  generateReport();
+
+  const css = document.querySelector("style").innerHTML;
+  const report = document.getElementById("report").outerHTML;
+
+  const full =
+`<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>${val("title")}</title>
+<style>${css}</style>
+</head>
+<body>
+<div class="report-preview">
+${report}
+</div>
+</body>
+</html>`;
+
+  const blob = new Blob([full],{type:"text/html;charset=utf-8"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = (raw("team") || "egg_drop_lab_report").replace(/[^a-z0-9]+/gi,"_") + "_lab_report.html";
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+function downloadCSV(){
+  const rows = [
+    ["Field","Test 1","Test 2"],
+    ["Mass excluding egg, g",raw("m1"),raw("m2")],
+    ["Parachute used",raw("p1"),raw("p2")],
+    ["Cushioning type",raw("c1"),raw("c2")],
+    ["Landing orientation",raw("o1"),raw("o2")],
+    ["Egg result",raw("e1"),raw("e2")],
+    ["Observation notes",raw("obs"),""],
+    ["Improvement",raw("imp"),""]
+  ];
+
+  const csv = rows.map(function(r){
+    return r.map(function(x){
+      return "\"" + String(x).replace(/"/g,'""') + "\"";
+    }).join(",");
+  }).join("\n");
+
+  const blob = new Blob([csv],{type:"text/csv"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = (raw("team") || "egg_drop_data").replace(/[^a-z0-9]+/gi,"_") + "_data.csv";
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+function loadExample(){
+  document.getElementById("team").value = "Team Newton";
+  document.getElementById("members").value = "Anan; Mali; Ploy; Ken";
+  document.getElementById("classsec").value = "Grade 9 Thai Bilingual Programme";
+  document.getElementById("teacher").value = "Science Teacher";
+  document.getElementById("m1").value = "14";
+  document.getElementById("m2").value = "15";
+  document.getElementById("o1").value = "Side-first";
+  document.getElementById("o2").value = "Base-first";
+  document.getElementById("e1").value = "Cracked";
+  document.getElementById("e2").value = "Survived";
+  document.getElementById("obs").value =
+    "Test 1 landed sideways and the egg cracked slightly. Test 2 landed base-first after the string lengths were equalized and the paper cradle was centered.";
+  document.getElementById("imp").value =
+    "We shortened and equalized the string lines, reduced excess tape, and centered the egg inside a softer paper cradle.";
+  document.getElementById("disc").value =
+    "The improved design likely worked because the parachute reduced speed, the cushion increased stopping time, and the balanced frame prevented a side-first impact. This reduced the peak force on the egg.";
+  generateReport();
+}
+
+generateReport();
+</script>
+
+</body>
